@@ -81,11 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Nather Tea & Pastry | شاي نثر" },
-      { name: "description", content: "Fresh Saudi tea and handmade pastries in Al Jubail." },
+      { title: "شاي نثر | Nathr Tea" },
+      { name: "description", content: "Nathr — tea and more in Al Fanateer, Jubail Industrial City. Here stories are told and moments are made." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Nather Tea & Pastry | شاي نثر" },
-      { property: "og:description", content: "Fresh Saudi tea and handmade pastries in Al Jubail." },
+      { property: "og:title", content: "شاي نثر | Nathr Tea" },
+      { property: "og:description", content: "Nathr — tea and more in Al Fanateer, Jubail Industrial City. Here stories are told and moments are made." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -96,8 +96,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,
@@ -108,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="ar" dir="rtl">
       <head>
         <HeadContent />
       </head>
