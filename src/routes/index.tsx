@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Pause, Play } from "lucide-react";
 import { Reveal, Waves, Sprig } from "@/components/site/Reveal";
+import { NathrMenu } from "@/components/site/NathrMenu";
 import hero from "@/assets/hero.jpg";
 import pour from "@/assets/pour.jpg";
 import pastries from "@/assets/pastries.jpg";
@@ -46,12 +47,6 @@ const t = {
     stats: [["١٠٠٪", "أوراق مختارة"], ["يوميًا", "معجنات طازجة"], ["الفناتير", "على البحر"]],
     menuEyebrow: "قائمتنا",
     menuTitle: "شاي وأكثر",
-    menu: [
-      { cat: "الشاي", items: [["شاي أحمر", "مُخدّر على الجمر، قوي ودافئ"], ["شاي بالنعناع", "نعناع طازج وحبق"], ["شاي بالحليب", "ناعم وغني"]] },
-      { cat: "الكرك والمميز", items: [["كرك نثر", "بالهيل والزعفران، مطبوخ على مهل"], ["شاي مثلج", "منعش بنكهات موسمية"], ["زهورات", "خلطات عشبية دافئة"]] },
-      { cat: "المعجنات", items: [["فطائر جبن", "تخبز كل صباح"], ["كرواسون فستق", "مقرمش بحشوة غنية"], ["معمول تمر", "حلى الضيافة الأصيل"]] },
-    ],
-    menuNote: "الأصناف والأسعار قد تختلف — تابعونا على إنستغرام لآخر الجديد.",
     expEyebrow: "التجربة",
     expTitle: "لحظات تستحق أن تُروى",
     exp: [["ضيافة أصيلة", "كل كوب يُقدّم كأنك ضيفنا في البيت."], ["جلسات مريحة", "أجواء هادئة للقاء الأصحاب والعائلة."], ["على البحر", "نسمة الفناتير ترافق كل رشفة."]],
@@ -80,12 +75,6 @@ const t = {
     stats: [["100%", "Selected leaves"], ["Daily", "Fresh pastries"], ["Fanateer", "By the sea"]],
     menuEyebrow: "Menu",
     menuTitle: "Tea and more",
-    menu: [
-      { cat: "Tea", items: [["Red Tea", "Slow-steeped, strong and warming"], ["Mint Tea", "Fresh mint and basil"], ["Milk Tea", "Smooth and rich"]] },
-      { cat: "Karak & Signatures", items: [["Nathr Karak", "Cardamom and saffron, simmered slowly"], ["Iced Tea", "Refreshing seasonal flavours"], ["Herbal Infusions", "Warm botanical blends"]] },
-      { cat: "Pastries", items: [["Cheese Fatayer", "Baked every morning"], ["Pistachio Croissant", "Flaky with a rich filling"], ["Date Maamoul", "The classic taste of hospitality"]] },
-    ],
-    menuNote: "Items and prices may vary — follow us on Instagram for what's new.",
     expEyebrow: "Experience",
     expTitle: "Moments worth telling",
     exp: [["True hospitality", "Every cup served as if you were a guest in our home."], ["Comfortable seating", "A calm setting for friends and family."], ["By the sea", "The Fanateer breeze in every sip."]],
@@ -205,23 +194,7 @@ function Index() {
             <p className="mt-4 text-sm tracking-[0.25em] text-primary">{c.menuEyebrow}</p>
             <h2 className={`${heading} mt-3 text-4xl font-bold text-primary md:text-6xl`}>{c.menuTitle}</h2>
           </Reveal>
-          <div className="mt-16 grid gap-8 md:grid-cols-3">
-            {c.menu.map((g, i) => (
-              <Reveal key={g.cat} delay={i * 150} className="group rounded-lg border border-primary/15 bg-card p-8 transition duration-500 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
-                <h3 className={`${heading} text-2xl font-bold text-primary`}>{g.cat}</h3>
-                <div className="mt-2 h-px w-12 bg-saffron transition-all duration-500 group-hover:w-24" />
-                <ul className="mt-6 space-y-5">
-                  {g.items.map(([n, d]) => (
-                    <li key={n}>
-                      <p className="font-semibold">{n}</p>
-                      <p className="text-sm text-muted-foreground">{d}</p>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal className="mt-10 text-center text-sm text-muted-foreground">{c.menuNote}</Reveal>
+          <NathrMenu lang={lang} />
         </div>
       </section>
 

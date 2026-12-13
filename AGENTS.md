@@ -32,3 +32,4 @@ use the editor.
 ## Site presentation
 - Keep reusable scroll-reveal and decorative animation helpers in src/components/site; this keeps timing and reduced-motion behavior consistent.
 - All repeating decorative motion must be pausable and respect reduced motion so the site stays accessible.
+- Keep bilingual menu data in src/data/menu.ts and render it through NathrMenu; a single source keeps prices and calories identical across languages.
