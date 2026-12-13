@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Menu, X, Pause, Play } from "lucide-react";
 import { Reveal, Waves, Sprig } from "@/components/site/Reveal";
 import hero from "@/assets/hero.jpg";
 import pour from "@/assets/pour.jpg";
@@ -112,6 +114,8 @@ function Logo({ light = false }: { light?: boolean }) {
 function Index() {
   const [lang, setLang] = useState<Lang>("ar");
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [motionPaused, setMotionPaused] = useState(false);
   const c = t[lang];
   const ar = lang === "ar";
   const heading = ar ? "font-arabic" : "font-display";
@@ -129,7 +133,7 @@ function Index() {
   }, [lang, ar]);
 
   return (
-    <div dir={ar ? "rtl" : "ltr"} className={`${body} overflow-x-hidden`}>
+    <div dir={ar ? "rtl" : "ltr"} className={`${body} overflow-x-hidden ${motionPaused ? "motion-paused" : ""}`}>
       {/* Header */}
       <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "bg-background/85 py-3 shadow-sm backdrop-blur-md" : "py-6"}`}>
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6">
@@ -138,12 +142,14 @@ function Index() {
             {c.nav.map((n, i) => <a key={n} href={`#${ids[i]}`} className="link-line pb-1">{n}</a>)}
           </nav>
           <div className="flex items-center gap-3">
-            <button onClick={() => setLang(ar ? "en" : "ar")} className={`rounded-full border px-3 py-1.5 text-xs font-medium transition hover:scale-105 ${scrolled ? "border-border" : "border-primary-foreground/40 text-primary-foreground"}`}>
+            <Button variant="ghost" aria-label={ar ? "Switch to English" : "التبديل إلى العربية"} onClick={() => setLang(ar ? "en" : "ar")} className={`rounded-full border px-3 py-1.5 text-xs font-medium transition hover:scale-105 ${scrolled ? "border-border" : "border-primary-foreground/40 text-primary-foreground"}`}>
               {ar ? "EN" : "عربي"}
-            </button>
+            </Button>
+            <Button variant="ghost" size="icon" aria-label={ar ? "القائمة" : "Navigation menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} className={`md:hidden ${scrolled ? "text-foreground" : "text-primary-foreground"}`}>{menuOpen ? <X /> : <Menu />}</Button>
             <a href={MAPS_URL} target="_blank" rel="noreferrer" className="rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition duration-300 hover:-translate-y-0.5 hover:shadow-lg">{c.directions}</a>
           </div>
         </div>
+        {menuOpen && <nav className="mx-6 mt-4 flex flex-col gap-5 rounded-lg bg-background p-6 text-foreground shadow-lg md:hidden">{c.nav.map((n, i) => <a key={n} href={`#${ids[i]}`} onClick={() => setMenuOpen(false)}>{n}</a>)}</nav>}
       </header>
 
       {/* Hero */}
@@ -152,10 +158,11 @@ function Index() {
         <div className="absolute inset-0 bg-linear-to-b from-wine/70 via-wine/40 to-wine/90" />
         <div className="relative mx-auto w-full max-w-7xl px-6 pb-40 pt-32 text-center text-primary-foreground">
           <p className="animate-fade-up text-sm tracking-[0.25em] text-saffron" style={{ animationDelay: "200ms" }}>{c.eyebrow}</p>
-          <h1 className={`${heading} mt-6 text-5xl leading-[1.2] font-bold md:text-8xl`}>
+          <h1 className={`${heading} animate-fade-up mt-6 text-6xl font-bold md:text-8xl`}>{ar ? "شاي نثر" : "Nathr Tea"}</h1>
+          <div className={`${heading} mt-5 text-3xl leading-[1.4] md:text-5xl`}>
             <span className="animate-fade-up block" style={{ animationDelay: "400ms" }}>{c.title1}</span>
             <span className="animate-fade-up block text-saffron" style={{ animationDelay: "650ms" }}>{c.title2}</span>
-          </h1>
+          </div>
           <p className="animate-fade-up mx-auto mt-8 max-w-xl text-lg text-primary-foreground/80" style={{ animationDelay: "900ms" }}>{c.sub}</p>
           <div className="animate-fade-up mt-10 flex flex-wrap justify-center gap-4" style={{ animationDelay: "1100ms" }}>
             <a href="#menu" className="rounded-full bg-cream px-8 py-3.5 font-medium text-primary transition duration-300 hover:-translate-y-0.5 hover:shadow-xl">{c.cta1}</a>
@@ -200,7 +207,7 @@ function Index() {
           </Reveal>
           <div className="mt-16 grid gap-8 md:grid-cols-3">
             {c.menu.map((g, i) => (
-              <Reveal key={g.cat} delay={i * 150} className="group rounded-2xl border border-primary/15 bg-card p-8 transition duration-500 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+              <Reveal key={g.cat} delay={i * 150} className="group rounded-lg border border-primary/15 bg-card p-8 transition duration-500 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
                 <h3 className={`${heading} text-2xl font-bold text-primary`}>{g.cat}</h3>
                 <div className="mt-2 h-px w-12 bg-saffron transition-all duration-500 group-hover:w-24" />
                 <ul className="mt-6 space-y-5">
@@ -261,6 +268,8 @@ function Index() {
           </Reveal>
         </div>
       </section>
+
+      <Button variant="secondary" size="icon" className="fixed bottom-5 end-5 z-50 rounded-full shadow-lg" title={motionPaused ? "Resume animations" : "Pause animations"} aria-label={motionPaused ? (ar ? "تشغيل الحركة" : "Resume animations") : (ar ? "إيقاف الحركة" : "Pause animations")} aria-pressed={motionPaused} onClick={() => setMotionPaused(!motionPaused)}>{motionPaused ? <Play /> : <Pause />}</Button>
 
       {/* Footer */}
       <footer className="relative overflow-hidden bg-wine pt-20 text-primary-foreground">

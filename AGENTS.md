@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Site presentation
+- Keep reusable scroll-reveal and decorative animation helpers in src/components/site; this keeps timing and reduced-motion behavior consistent.
+- All repeating decorative motion must be pausable and respect reduced motion so the site stays accessible.

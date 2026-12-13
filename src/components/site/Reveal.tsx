@@ -12,7 +12,7 @@ export function Reveal({ children, delay = 0, as: Tag = "div", className = "" }:
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return <Tag ref={ref} className={`reveal ${className}`} style={{ "--d": `${delay}ms` }}>{children}</Tag>;
+  return <Tag ref={ref} className={`reveal ${className}`} style={{ "--d": `${delay}ms` } as React.CSSProperties}>{children}</Tag>;
 }
 
 export function Waves({ className = "" }: { className?: string }) {
