@@ -1,9 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Pause, Play } from "lucide-react";
+import { Menu, X, Pause, Play, MapPin, Clock, ArrowUpRight, Instagram, ArrowRight } from "lucide-react";
 import { Reveal, Waves, Sprig } from "@/components/site/Reveal";
-import { NathrMenu } from "@/components/site/NathrMenu";
 import hero from "@/assets/hero.jpg";
 import pour from "@/assets/pour.jpg";
 import pastries from "@/assets/pastries.jpg";
@@ -15,11 +14,12 @@ const IG_URL = "https://www.instagram.com/nthr.sa";
 const MAP_EMBED = "https://www.google.com/maps?q=27.1365625,49.5670625&z=16&output=embed";
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { lang?: "ar" | "en" } => search['lang'] === 'en' ? { lang: 'en' } : {},
   head: () => ({
     meta: [
-      { title: "شاي نثر | Nathr Tea — الجبيل الصناعية" },
+      { title: "نثر | Nathr — الجبيل الصناعية" },
       { name: "description", content: "شاي نثر — هنا تُروى الحكايات وتُصنع اللحظات. شاي ومعجنات طازجة في الفناتير، الجبيل الصناعية." },
-      { property: "og:title", content: "شاي نثر | Nathr Tea" },
+      { property: "og:title", content: "نثر | Nathr" },
       { property: "og:description", content: "Tea and more in Al Fanateer, Jubail Industrial City. Here stories are told and moments are made." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -101,7 +101,8 @@ function Logo({ light = false }: { light?: boolean }) {
 }
 
 function Index() {
-  const [lang, setLang] = useState<Lang>("ar");
+  const search = Route.useSearch();
+  const [lang, setLang] = useState<Lang>(search.lang ?? "ar");
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [motionPaused, setMotionPaused] = useState(false);
@@ -128,7 +129,7 @@ function Index() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6">
           <a href="#top" aria-label="Nathr"><Logo light={!scrolled} /></a>
           <nav className={`hidden items-center gap-8 text-sm md:flex ${scrolled ? "text-foreground" : "text-primary-foreground"}`}>
-            {c.nav.map((n, i) => <a key={n} href={`#${ids[i]}`} className="link-line pb-1">{n}</a>)}
+            {c.nav.map((n, i) => i === 1 ? <Link key={n} to="/menu" search={{ lang }} className="link-line pb-1">{n}</Link> : <a key={n} href={`#${ids[i]}`} className="link-line pb-1">{n}</a>)}
           </nav>
           <div className="flex items-center gap-3">
             <Button variant="ghost" aria-label={ar ? "Switch to English" : "التبديل إلى العربية"} onClick={() => setLang(ar ? "en" : "ar")} className={`rounded-full border px-3 py-1.5 text-xs font-medium transition hover:scale-105 ${scrolled ? "border-border" : "border-primary-foreground/40 text-primary-foreground"}`}>
@@ -138,23 +139,23 @@ function Index() {
             <a href={MAPS_URL} target="_blank" rel="noreferrer" className="rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition duration-300 hover:-translate-y-0.5 hover:shadow-lg">{c.directions}</a>
           </div>
         </div>
-        {menuOpen && <nav className="mx-6 mt-4 flex flex-col gap-5 rounded-lg bg-background p-6 text-foreground shadow-lg md:hidden">{c.nav.map((n, i) => <a key={n} href={`#${ids[i]}`} onClick={() => setMenuOpen(false)}>{n}</a>)}</nav>}
+        {menuOpen && <nav className="mx-6 mt-4 flex flex-col gap-5 rounded-lg bg-background p-6 text-foreground shadow-lg md:hidden">{c.nav.map((n, i) => i === 1 ? <Link key={n} to="/menu" search={{ lang }} onClick={() => setMenuOpen(false)}>{n}</Link> : <a key={n} href={`#${ids[i]}`} onClick={() => setMenuOpen(false)}>{n}</a>)}</nav>}
       </header>
 
       {/* Hero */}
-      <section id="top" className="relative flex min-h-svh items-center overflow-hidden bg-wine">
+      <section id="top" className="relative flex min-h-[90svh] items-center overflow-hidden bg-wine">
         <img src={hero} alt="" fetchPriority="high" className="animate-slow-zoom absolute inset-0 h-full w-full object-cover opacity-70" />
         <div className="absolute inset-0 bg-linear-to-b from-wine/70 via-wine/40 to-wine/90" />
-        <div className="relative mx-auto w-full max-w-7xl px-6 pb-40 pt-32 text-center text-primary-foreground">
+        <div className="relative mx-auto w-full max-w-7xl px-6 pb-32 pt-32 text-center text-primary-foreground">
           <p className="animate-fade-up text-sm tracking-[0.25em] text-saffron" style={{ animationDelay: "200ms" }}>{c.eyebrow}</p>
-          <h1 className={`${heading} animate-fade-up mt-6 text-6xl font-bold md:text-8xl`}>{ar ? "شاي نثر" : "Nathr Tea"}</h1>
-          <div className={`${heading} mt-5 text-3xl leading-[1.4] md:text-5xl`}>
+          <h1 className={`${heading} animate-fade-up mt-6 text-6xl font-bold md:text-8xl`}>{ar ? "نثر" : "Nathr"}</h1>
+          <div className={`${heading} mt-5 text-2xl leading-relaxed md:text-3xl`}>
             <span className="animate-fade-up block" style={{ animationDelay: "400ms" }}>{c.title1}</span>
             <span className="animate-fade-up block text-saffron" style={{ animationDelay: "650ms" }}>{c.title2}</span>
           </div>
-          <p className="animate-fade-up mx-auto mt-8 max-w-xl text-lg text-primary-foreground/80" style={{ animationDelay: "900ms" }}>{c.sub}</p>
+          <p className="animate-fade-up mx-auto mt-6 max-w-lg text-base leading-relaxed text-primary-foreground/80" style={{ animationDelay: "900ms" }}>{c.sub}</p>
           <div className="animate-fade-up mt-10 flex flex-wrap justify-center gap-4" style={{ animationDelay: "1100ms" }}>
-            <a href="#menu" className="rounded-full bg-cream px-8 py-3.5 font-medium text-primary transition duration-300 hover:-translate-y-0.5 hover:shadow-xl">{c.cta1}</a>
+            <Button asChild size="lg" className="h-auto rounded-full bg-cream px-8 py-3.5 text-primary hover:bg-cream/90"><Link to="/menu" search={{ lang }}>{c.cta1}</Link></Button>
             <a href="#visit" className="rounded-full border border-primary-foreground/40 px-8 py-3.5 font-medium transition duration-300 hover:bg-primary-foreground/10">{c.cta2}</a>
           </div>
         </div>
@@ -187,14 +188,13 @@ function Index() {
       </section>
 
       {/* Menu */}
-      <section id="menu" className="bg-background py-28">
+      <section id="menu" className="bg-background py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-6">
-          <Reveal className="text-center">
-            <Sprig className="mx-auto h-10 w-10 text-primary" />
-            <p className="mt-4 text-sm tracking-[0.25em] text-primary">{c.menuEyebrow}</p>
-            <h2 className={`${heading} mt-3 text-4xl font-bold text-primary md:text-6xl`}>{c.menuTitle}</h2>
+          <Reveal className="flex flex-col items-center justify-between gap-8 text-center md:flex-row md:text-start">
+            <div><p className="text-sm text-primary">{c.menuEyebrow}</p>
+            <h2 className={`${heading} mt-3 text-4xl font-bold text-primary md:text-5xl`}>{c.menuTitle}</h2></div>
+            <Button asChild size="lg" className="h-auto rounded-full px-8 py-4"><Link to="/menu" search={{ lang }}>{c.cta1}<ArrowRight className="rtl:rotate-180" /></Link></Button>
           </Reveal>
-          <NathrMenu lang={lang} />
         </div>
       </section>
 
@@ -222,22 +222,22 @@ function Index() {
       </section>
 
       {/* Visit */}
-      <section id="visit" className="bg-cream py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2">
-          <Reveal>
+      <section id="visit" className="bg-cream py-20 md:py-28">
+        <div className="mx-auto grid max-w-7xl items-stretch gap-10 px-6 lg:grid-cols-2 lg:gap-16">
+          <Reveal className="py-2">
             <p className="text-sm tracking-[0.25em] text-primary">{c.visitEyebrow}</p>
             <h2 className={`${heading} mt-3 text-4xl font-bold text-primary md:text-6xl`}>{c.visitTitle}</h2>
-            <dl className="mt-10 space-y-6">
-              <div><dt className="text-sm text-muted-foreground">📍</dt><dd className="text-lg font-medium">{c.address}</dd></div>
-              <div><dt className="text-sm text-muted-foreground">{c.hoursLabel}</dt><dd className="text-lg font-medium"><a href={IG_URL} target="_blank" rel="noreferrer" className="link-line">{c.hours}</a></dd></div>
+            <dl className="mt-8 divide-y divide-primary/15 border-y border-primary/15">
+              <div className="flex gap-4 py-6"><MapPin className="mt-1 size-5 shrink-0 text-primary" /><div><dt className="mb-2 text-xs text-muted-foreground">{ar ? "موقعنا" : "Find us"}</dt><dd className="text-lg font-medium leading-relaxed">{c.address}</dd></div></div>
+              <div className="flex gap-4 py-6"><Clock className="mt-1 size-5 shrink-0 text-primary" /><div><dt className="mb-2 text-xs text-muted-foreground">{c.hoursLabel}</dt><dd className="text-base leading-relaxed"><a href={IG_URL} target="_blank" rel="noreferrer" className="link-line">{c.hours}</a></dd></div></div>
             </dl>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <a href={MAPS_URL} target="_blank" rel="noreferrer" className="rounded-full bg-primary px-7 py-3.5 font-medium text-primary-foreground transition duration-300 hover:-translate-y-0.5 hover:shadow-lg">{c.openMaps}</a>
-              <a href={IG_URL} target="_blank" rel="noreferrer" className="rounded-full border border-primary px-7 py-3.5 font-medium text-primary transition duration-300 hover:bg-primary hover:text-primary-foreground">{c.follow}</a>
+            <div className="mt-8 flex flex-col items-start gap-4">
+              <Button asChild size="lg" className="h-auto max-w-full whitespace-normal rounded-full px-6 py-3.5"><a href={MAPS_URL} target="_blank" rel="noreferrer">{c.openMaps}<ArrowUpRight /></a></Button>
+              <Button asChild variant="link" className="h-auto max-w-full whitespace-normal p-0"><a href={IG_URL} target="_blank" rel="noreferrer"><Instagram />{c.follow}</a></Button>
             </div>
           </Reveal>
-          <Reveal delay={200} className="overflow-hidden rounded-2xl border border-primary/15 shadow-xl">
-            <iframe title="Nathr location" src={MAP_EMBED} loading="lazy" className="h-[420px] w-full border-0" referrerPolicy="no-referrer-when-downgrade" />
+          <Reveal delay={200} className="relative min-h-[360px] overflow-hidden rounded-lg border border-primary/15 bg-muted lg:min-h-[460px]">
+            <iframe title="Nathr location" src={MAP_EMBED} loading="lazy" className="absolute inset-0 h-full w-full border-0" referrerPolicy="no-referrer-when-downgrade" />
           </Reveal>
         </div>
       </section>

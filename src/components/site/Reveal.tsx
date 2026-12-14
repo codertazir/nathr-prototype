@@ -16,13 +16,13 @@ export function Reveal({ children, delay = 0, as: Tag = "div", className = "" }:
 }
 
 export function Waves({ className = "" }: { className?: string }) {
-  const path = "M0 60 C 150 10, 300 110, 450 60 S 750 10, 900 60 S 1200 110, 1350 60 S 1650 10, 1800 60 V 120 H 0 Z";
+  const path = "M0 60 Q112.5 10 225 60 T450 60 T675 60 T900 60 T1125 60 T1350 60 T1575 60 T1800 60 V120 H0 Z";
   return (
-    <div className={`pointer-events-none overflow-hidden ${className}`} aria-hidden>
-      <svg className="animate-wave-slow block h-full w-[200%]" viewBox="0 0 1800 120" preserveAspectRatio="none">
+    <div dir="ltr" className={`pointer-events-none overflow-hidden ${className}`} aria-hidden>
+      <svg className="animate-wave-slow absolute left-0 top-0 block h-full w-[200%] max-w-none" viewBox="0 0 1800 120" preserveAspectRatio="none">
         <path d={path} className="fill-sea/40" />
       </svg>
-      <svg className="animate-wave absolute inset-0 block h-full w-[200%]" viewBox="0 0 1800 120" preserveAspectRatio="none" style={{ transform: "translateY(18px)" }}>
+      <svg className="animate-wave absolute left-0 top-[18px] block h-full w-[200%] max-w-none" viewBox="0 0 1800 120" preserveAspectRatio="none">
         <path d={path} className="fill-sea" />
       </svg>
     </div>

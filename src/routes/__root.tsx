@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "شاي نثر | Nathr Tea" },
+      { title: "نثر | Nathr" },
       { name: "description", content: "Nathr — tea and more in Al Fanateer, Jubail Industrial City. Here stories are told and moments are made." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "شاي نثر | Nathr Tea" },
+      { property: "og:title", content: "نثر | Nathr" },
       { property: "og:description", content: "Nathr — tea and more in Al Fanateer, Jubail Industrial City. Here stories are told and moments are made." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
