@@ -35,3 +35,7 @@ use the editor.
 - Keep bilingual menu data in src/data/menu.ts and render it through NathrMenu; a single source keeps prices and calories identical across languages.
 - Render the full menu only on the standalone /menu route and carry the language in optional search state; this keeps the home page short and navigation bilingual.
 - Anchor wave tracks to the physical left edge and repeat identical half-periods; this prevents RTL gaps and visible loop seams.
+
+- Use MenuCard for both the home preview and full menu so product copy and prices stay consistent.
+- Keep scroll-position navigation tracking in the shared site helper; active links reflect the section at the sticky-header offset.
+- Category tabs link to full-menu section anchors rather than hiding items, preserving access to the whole menu.

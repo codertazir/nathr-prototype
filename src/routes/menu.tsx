@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { useEffect, useState } from "react";
+import { menuCategories } from "@/data/menu";
+import { useActiveSection } from "@/components/site/SectionNav";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NathrMenu } from "@/components/site/NathrMenu";
 import { Sprig } from "@/components/site/Reveal";
@@ -17,26 +20,43 @@ export const Route = createFileRoute("/menu")({
   component: MenuPage,
 });
 
+const categoryIds = menuCategories.map(category => `category-${category.id}`);
+
 function MenuPage() {
   const { lang = "ar" } = Route.useSearch();
   const ar = lang === "ar";
+  const [navOpen, setNavOpen] = useState(false);
+  const active = useActiveSection(categoryIds, 220);
+  useEffect(() => { document.documentElement.lang = lang; document.documentElement.dir = ar ? "rtl" : "ltr"; }, [lang, ar]);
   return (
     <main dir={ar ? "rtl" : "ltr"} lang={lang} className={`min-h-screen bg-background ${ar ? "font-arabic-sans" : "font-sans"}`}>
-      <header className="border-b border-primary/15">
+      <header className="sticky top-0 z-50 border-b border-primary/15 bg-background/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-6">
-          <Button asChild variant="ghost" className="text-primary"><Link to="/" search={{ lang }}><ArrowLeft className="rtl:rotate-180" />{ar ? "الرئيسية" : "Back to Nathr"}</Link></Button>
           <Link to="/" search={{ lang }} className="font-display text-3xl font-bold text-primary">{ar ? "نثر" : "Nathr"}</Link>
+          <nav aria-label={ar ? "التنقل الرئيسي" : "Main navigation"} className="hidden items-center gap-8 text-sm text-primary md:flex">
+            <Link to="/" search={{ lang }} hash="story" className="link-line pb-1">{ar ? "حكايتنا" : "Our Story"}</Link>
+            <Link to="/menu" search={{ lang }} aria-current="page" className="link-line nav-active pb-1">{ar ? "قائمتنا" : "Menu"}</Link>
+            <Link to="/" search={{ lang }} hash="experience" className="link-line pb-1">{ar ? "التجربة" : "Experience"}</Link>
+            <Link to="/" search={{ lang }} hash="visit" className="link-line pb-1">{ar ? "زورونا" : "Visit"}</Link>
+          </nav>
+          <div className="flex items-center gap-3"><Button variant="ghost" size="icon" className="text-primary md:hidden" aria-label={ar ? "القائمة" : "Navigation menu"} aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>{navOpen ? <X /> : <Menu />}</Button>
           <Button asChild variant="outline" className="rounded-full border-primary/25 text-primary"><Link to="/menu" search={{ lang: ar ? "en" : "ar" }} aria-label={ar ? "Switch to English" : "التبديل إلى العربية"}>{ar ? "EN" : "عربي"}</Link></Button>
+          </div>
         </div>
+        {navOpen && <nav className="flex flex-col gap-5 px-6 pb-6 text-primary md:hidden"><Link to="/" search={{ lang }} hash="story">{ar ? "حكايتنا" : "Our Story"}</Link><Link to="/menu" search={{ lang }} aria-current="page" className="underline underline-offset-8" onClick={() => setNavOpen(false)}>{ar ? "قائمتنا" : "Menu"}</Link><Link to="/" search={{ lang }} hash="experience">{ar ? "التجربة" : "Experience"}</Link><Link to="/" search={{ lang }} hash="visit">{ar ? "زورونا" : "Visit"}</Link></nav>}
       </header>
-      <div className="mx-auto max-w-7xl px-6 pb-24 pt-14 md:pt-20">
+      <div className="mx-auto max-w-7xl px-6 pb-10 pt-14 md:pt-20">
         <div className="text-center text-primary">
           <Sprig className="mx-auto size-10" />
           <p className="mt-4 text-sm">{ar ? "قائمتنا" : "Our menu"}</p>
           <h1 className={`mt-3 text-5xl font-bold md:text-6xl ${ar ? "font-arabic" : "font-display"}`}>{ar ? "شاي وأكثر" : "Tea and more"}</h1>
         </div>
-        <NathrMenu lang={lang} />
+        <p className="mt-5 text-center text-xs text-muted-foreground">{ar ? "الصور للتوضيح" : "Illustrative images"}</p>
       </div>
+      <nav aria-label={ar ? "أقسام القائمة" : "Menu categories"} className="sticky top-[89px] z-40 border-y border-primary/10 bg-background/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-6 py-4">{menuCategories.map(category => <a key={category.id} href={`#category-${category.id}`} aria-current={(active || categoryIds[0]) === `category-${category.id}` ? "location" : undefined} className={`shrink-0 rounded-full border px-5 py-2.5 text-sm transition-colors ${(active || categoryIds[0]) === `category-${category.id}` ? "border-primary bg-primary text-primary-foreground" : "border-primary/15 text-primary hover:bg-secondary"}`}>{category.name[lang]}</a>)}</div>
+      </nav>
+      <div className="mx-auto max-w-7xl px-6 py-12"><NathrMenu lang={lang} /></div>
       <footer className="border-t border-primary/15 px-6 py-8 text-center text-sm text-muted-foreground">{ar ? "نثر · الفناتير، الجبيل الصناعية" : "Nathr · Al Fanateer, Jubail Industrial City"}</footer>
     </main>
   );
