@@ -244,7 +244,7 @@ function Index() {
             </dl>
             <div className="mt-8 flex flex-col items-start gap-4">
               <Button asChild size="lg" className="h-auto max-w-full whitespace-normal rounded-full px-6 py-3.5"><a href={MAPS_URL} target="_blank" rel="noreferrer">{c.openMaps}<ArrowUpRight /></a></Button>
-              <Button asChild variant="link" className="relative left-2 h-auto max-w-full whitespace-normal p-0"><a href={IG_URL} target="_blank" rel="noreferrer"><Instagram />{c.follow}</a></Button>
+              <Button asChild variant="link" className="ms-3 h-auto max-w-full whitespace-normal p-0"><a href={IG_URL} target="_blank" rel="noreferrer"><Instagram />{c.follow}</a></Button>
             </div>
           </Reveal>
           <Reveal delay={200} className="relative min-h-[360px] overflow-hidden rounded-lg border border-primary/15 bg-muted lg:min-h-[460px]">

@@ -200,6 +200,6 @@ section[id] { scroll-margin-top: 90px; }
 .nav-active { background-size: 100% 1px; background-position: 0 100%; }
 .menu-card { transition: transform .35s ease, box-shadow .35s ease; }
 @media (hover: hover) { .menu-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px color-mix(in oklab, var(--primary) 8%, transparent); } }
-.menu-category[id] { scroll-margin-top: 205px; }
+.menu-category[id] { scroll-margin-top: 180px; }
 @media (min-width: 768px) { .hero-tagline { display: flex; justify-content: center; flex-wrap: wrap; column-gap: .3em; } }
 @media (prefers-reduced-motion: reduce) { .menu-card:hover { transform: none; } }
