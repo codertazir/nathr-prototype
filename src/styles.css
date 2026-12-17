@@ -203,3 +203,8 @@ section[id] { scroll-margin-top: 90px; }
 .menu-category[id] { scroll-margin-top: 180px; }
 @media (min-width: 768px) { .hero-tagline { display: flex; justify-content: center; flex-wrap: wrap; column-gap: .3em; } }
 @media (prefers-reduced-motion: reduce) { .menu-card:hover { transform: none; } }
+
+@keyframes menu-in { from { opacity: 0; transform: translateY(-8px) scale(.98); } to { opacity: 1; transform: none; } }
+@utility animate-menu-in { animation: menu-in .28s cubic-bezier(.2,.7,.2,1) both; transform-origin: top; }
+.lang-fade { transition: opacity .22s ease; }
+.lang-fade.is-fading { opacity: 0; }

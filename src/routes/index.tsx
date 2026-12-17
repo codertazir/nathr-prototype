@@ -1,18 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Pause, Play, MapPin, Clock, ArrowUpRight, Instagram, ArrowRight, ArrowDown } from "lucide-react";
+import { Pause, Play, MapPin, Clock, ArrowUpRight, Instagram, ArrowRight, ArrowDown } from "lucide-react";
 import { Reveal, Waves, Sprig } from "@/components/site/Reveal";
 import { menuCategories } from "@/data/menu";
 import { MenuCard } from "@/components/site/MenuCard";
 import { useActiveSection } from "@/components/site/SectionNav";
+import { Logo, MAPS_URL, MenuToggle, MobileMenu, mobileLink, useLanguageSwitch } from "@/components/site/SiteHeader";
 import hero from "@/assets/hero.jpg";
 import pour from "@/assets/pour.jpg";
 import pastries from "@/assets/pastries.jpg";
 import gathering from "@/assets/gathering.jpg";
 import leaves from "@/assets/leaves.jpg";
 
-const MAPS_URL = "https://maps.app.goo.gl/h8Dg6nfoZYkFLxpV8";
 const IG_URL = "https://www.instagram.com/nthr.sa";
 const MAP_EMBED = "https://www.google.com/maps?q=27.1365625,49.5670625&z=16&output=embed";
 
@@ -94,15 +94,6 @@ const t = {
 
 const ids = ["story", "menu", "experience", "visit"];
 
-function Logo({ light = false }: { light?: boolean }) {
-  return (
-    <span className={`inline-flex flex-col items-center leading-none ${light ? "text-primary-foreground" : "text-primary"}`} dir="ltr">
-      <span className="font-arabic text-3xl font-bold">نَثر</span>
-      <span className="font-display text-xs font-semibold tracking-[0.2em] -mt-1">NATHR</span>
-    </span>
-  );
-}
-
 function Index() {
   const search = Route.useSearch();
   const [lang, setLang] = useState<Lang>(search.lang ?? "ar");
@@ -110,6 +101,7 @@ function Index() {
   const activeSection = useActiveSection(ids);
   const [menuOpen, setMenuOpen] = useState(false);
   const [motionPaused, setMotionPaused] = useState(false);
+  const { fading, switchTo } = useLanguageSwitch(setLang);
   const c = t[lang];
   const ar = lang === "ar";
   const heading = ar ? "font-arabic" : "font-display";
@@ -127,7 +119,7 @@ function Index() {
   }, [lang, ar]);
 
   return (
-    <div dir={ar ? "rtl" : "ltr"} className={`${body} overflow-x-hidden ${motionPaused ? "motion-paused" : ""}`}>
+    <div dir={ar ? "rtl" : "ltr"} className={`${body} overflow-x-hidden lang-fade ${fading ? "is-fading" : ""} ${motionPaused ? "motion-paused" : ""}`}>
       {/* Header */}
       <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "bg-background/85 py-3 shadow-sm backdrop-blur-md" : "py-6"}`}>
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6">
@@ -136,14 +128,14 @@ function Index() {
             {c.nav.map((n, i) => <a key={n} href={`#${ids[i]}`} aria-current={activeSection === ids[i] ? "location" : undefined} className={`link-line pb-1 ${activeSection === ids[i] ? "nav-active" : ""}`}>{n}</a>)}
           </nav>
           <div className="flex items-center gap-3">
-            <Button variant="ghost" aria-label={ar ? "Switch to English" : "التبديل إلى العربية"} onClick={() => setLang(ar ? "en" : "ar")} className={`rounded-full border px-3 py-1.5 text-xs font-medium transition hover:scale-105 ${scrolled ? "border-border" : "border-primary-foreground/40 text-primary-foreground"}`}>
+            <Button variant="ghost" aria-label={ar ? "Switch to English" : "التبديل إلى العربية"} onClick={() => switchTo(ar ? "en" : "ar")} className={`rounded-full border px-3 py-1.5 text-xs font-medium transition hover:scale-105 ${scrolled ? "border-primary/25 text-primary hover:bg-primary/10 hover:text-primary" : "border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"}`}>
               {ar ? "EN" : "عربي"}
             </Button>
-            <Button variant="ghost" size="icon" aria-label={ar ? "القائمة" : "Navigation menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} className={`md:hidden ${scrolled ? "text-foreground" : "text-primary-foreground"}`}>{menuOpen ? <X /> : <Menu />}</Button>
-            <a href={MAPS_URL} target="_blank" rel="noreferrer" className="rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition duration-300 hover:-translate-y-0.5 hover:shadow-lg">{c.directions}</a>
+            <a href={MAPS_URL} target="_blank" rel="noreferrer" className="hidden rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition duration-300 hover:-translate-y-0.5 hover:shadow-lg md:inline-block">{c.directions}</a>
+            <MenuToggle open={menuOpen} onToggle={() => setMenuOpen(!menuOpen)} label={ar ? "القائمة" : "Navigation menu"} light={!scrolled} />
           </div>
         </div>
-        {menuOpen && <nav className="mx-6 mt-4 flex flex-col gap-5 rounded-lg bg-background p-6 text-foreground shadow-lg md:hidden">{c.nav.map((n, i) => <a key={n} href={`#${ids[i]}`} aria-current={activeSection === ids[i] ? "location" : undefined} className={activeSection === ids[i] ? "underline underline-offset-8" : ""} onClick={() => setMenuOpen(false)}>{n}</a>)}</nav>}
+        {menuOpen && <MobileMenu label={ar ? "التنقل" : "Navigation"} directions={c.directions}>{c.nav.map((n, i) => <a key={n} href={`#${ids[i]}`} aria-current={activeSection === ids[i] ? "location" : undefined} className={mobileLink(activeSection === ids[i])} onClick={() => setMenuOpen(false)}>{n}</a>)}</MobileMenu>}
       </header>
 
       {/* Hero */}
@@ -163,8 +155,8 @@ function Index() {
             <a href="#visit" className="rounded-full border border-primary-foreground/40 px-8 py-3.5 font-medium transition duration-300 hover:bg-primary-foreground/10">{c.cta2}</a>
           </div>
         </div>
-        <Waves className="absolute inset-x-0 bottom-0 h-28" />
-        <a href="#story" className="animate-fade-up absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 text-xs tracking-widest text-accent-foreground" style={{ animationDelay: "1400ms" }}><span>{ar ? "اكتشف المزيد" : "Scroll to discover"}</span><ArrowDown className="animate-float size-4" /></a>
+        <Waves className="absolute inset-x-0 bottom-0 h-32" />
+        <a href="#story" className="animate-fade-up absolute bottom-1.5 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 text-xs tracking-widest text-accent-foreground" style={{ animationDelay: "1400ms" }}><span>{ar ? "اكتشف المزيد" : "Scroll to discover"}</span><ArrowDown className="animate-float size-4" /></a>
       </section>
 
       {/* Story */}
@@ -201,7 +193,7 @@ function Index() {
 
           </Reveal>
           <div className="relative mt-10">
-            <div className="grid gap-4 md:grid-cols-2">{menuCategories.flatMap(category => category.items).filter(item => ["hot-0", "hot-2", "cold-1", "pizza-0", "pies-0", "box-0"].includes(item.id)).map(item => <MenuCard key={item.id} item={item} lang={lang} />)}</div>
+            <div className="grid gap-4 md:grid-cols-2">{menuCategories.flatMap(category => category.items).filter(item => ["hot-0", "hot-2", "cold-1", "pizza-0", "pies-0", "box-0"].includes(item.id)).map((item, i) => <div key={item.id} className={`grid ${i >= 3 ? "max-md:hidden" : ""}`}><MenuCard item={item} lang={lang} /></div>)}</div>
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-linear-to-t from-background via-background/85 to-transparent" />
           </div>
           <div className="relative -mt-8 flex justify-center"><Button asChild size="lg" className="h-auto rounded-full px-8 py-4"><Link to="/menu" search={{ lang }}>{c.cta1}<ArrowRight className="rtl:rotate-180" /></Link></Button></div>
@@ -240,7 +232,7 @@ function Index() {
             <h2 className={`${heading} mt-3 text-4xl font-bold text-primary md:text-6xl`}>{c.visitTitle}</h2>
             <dl className="mt-8 divide-y divide-primary/15 border-y border-primary/15">
               <div className="flex gap-4 py-6"><MapPin className="mt-1 size-5 shrink-0 text-primary" /><div><dt className="mb-2 text-xs text-muted-foreground">{ar ? "موقعنا" : "Find us"}</dt><dd className="text-lg font-medium leading-relaxed">{c.address}</dd></div></div>
-              <div className="flex gap-4 py-6"><Clock className="mt-1 size-5 shrink-0 text-primary" /><div><dt className="mb-2 text-xs text-muted-foreground">{c.hoursLabel}</dt><dd className="text-base leading-relaxed">{c.hours}</dd></div></div>
+              <div className="flex gap-4 py-6"><Clock className="mt-1 size-5 shrink-0 text-primary" /><div><dt className="mb-2 text-xs text-muted-foreground">{c.hoursLabel}</dt><dd className="text-lg font-medium leading-relaxed">{c.hours}</dd></div></div>
             </dl>
             <div className="mt-8 flex flex-col items-start gap-4">
               <Button asChild size="lg" className="h-auto max-w-full whitespace-normal rounded-full px-6 py-3.5"><a href={MAPS_URL} target="_blank" rel="noreferrer">{c.openMaps}<ArrowUpRight /></a></Button>
