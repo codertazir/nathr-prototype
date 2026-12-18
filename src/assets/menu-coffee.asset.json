@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "bb8b628c-1ff9-42fc-b587-66bd585a5293",
-  "project_id": "9232e852-d87d-4d64-9b69-d14b33ea58c8",
-  "url": "/__l5e/assets-v1/bb8b628c-1ff9-42fc-b587-66bd585a5293/nathr-menu-coffee.jpg",
-  "r2_key": "a/v1/9232e852-d87d-4d64-9b69-d14b33ea58c8/bb8b628c-1ff9-42fc-b587-66bd585a5293/nathr-menu-coffee.jpg",
-  "original_filename": "nathr-menu-coffee.jpg",
-  "size": 16134,
   "content_type": "image/jpeg",
-  "created_at": "2026-12-14T14:15:19Z"
+  "created_at": "2026-12-14T14:15:19Z",
+  "original_filename": "nathr-menu-coffee.jpg",
+  "project_id": "656f2c50-13aa-483d-ba70-6ff9f4e8d048",
+  "r2_key": "a/v1/656f2c50-13aa-483d-ba70-6ff9f4e8d048/bb8b628c-1ff9-42fc-b587-66bd585a5293/nathr-menu-coffee.jpg",
+  "size": 16134,
+  "url": "/__l5e/assets-v1/bb8b628c-1ff9-42fc-b587-66bd585a5293/nathr-menu-coffee.jpg",
+  "version": 1
 }
