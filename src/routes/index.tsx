@@ -156,11 +156,11 @@ function Index() {
           </div>
         </div>
         <Waves className="absolute inset-x-0 bottom-0 h-32" />
-        <a href="#story" className="animate-fade-up absolute bottom-1.5 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 text-xs tracking-widest text-accent-foreground" style={{ animationDelay: "1400ms" }}><span>{ar ? "اكتشف المزيد" : "Scroll to discover"}</span><ArrowDown className="animate-float size-4" /></a>
       </section>
 
       {/* Story */}
       <section id="story" className="relative bg-sea py-28 text-accent-foreground">
+        <a href="#story" className="animate-fade-up absolute top-2 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 text-xs tracking-widest text-accent-foreground" style={{ animationDelay: "1400ms" }}><span>{ar ? "اكتشف المزيد" : "Scroll to discover"}</span><ArrowDown className="animate-float size-4" /></a>
         <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2">
           <Reveal>
             <p className="text-sm tracking-[0.25em] text-saffron">{c.storyEyebrow}</p>
