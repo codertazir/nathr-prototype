@@ -155,9 +155,8 @@ function Index() {
             <a href="#visit" className="rounded-full border border-primary-foreground/40 px-8 py-3.5 font-medium transition duration-300 hover:bg-primary-foreground/10">{c.cta2}</a>
           </div>
         </div>
-        <Waves className="absolute inset-x-0 bottom-9 h-32" />
-        <div className="absolute inset-x-0 bottom-0 h-10 bg-sea" aria-hidden />
-        <a href="#story" className="animate-fade-up absolute bottom-1 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 text-xs tracking-widest text-accent-foreground" style={{ animationDelay: "1400ms" }}><span>{ar ? "اكتشف المزيد" : "Scroll to discover"}</span><ArrowDown className="animate-float size-4" /></a>
+        <Waves className="absolute inset-x-0 bottom-0 h-32" />
+        <a href="#story" className="animate-fade-up absolute bottom-1.5 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 text-xs tracking-widest text-accent-foreground" style={{ animationDelay: "1400ms" }}><span>{ar ? "اكتشف المزيد" : "Scroll to discover"}</span><ArrowDown className="animate-float size-4" /></a>
       </section>
 
       {/* Story */}
