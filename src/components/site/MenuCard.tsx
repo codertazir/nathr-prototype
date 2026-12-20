@@ -1,16 +1,16 @@
 import type { MenuItem, MenuLanguage } from '@/data/menu';
-import tea from '@/assets/menu-tea';
-import karak from '@/assets/menu-karak';
-import hibiscus from '@/assets/menu-hibiscus';
-import matcha from '@/assets/menu-matcha';
-import coffee from '@/assets/menu-coffee';
-import modawar from '@/assets/menu-modawar';
-import pie from '@/assets/menu-pie';
-import pizza from '@/assets/menu-pizza';
-import samosa from '@/assets/menu-samosa';
-import chapati from '@/assets/menu-chapati';
-import box from '@/assets/menu-box';
-import nuts from '@/assets/menu-nuts';
+import tea from '@/assets/menu-tea.jpg';
+import karak from '@/assets/menu-karak.jpg';
+import hibiscus from '@/assets/menu-hibiscus.jpg';
+import matcha from '@/assets/menu-matcha.jpg';
+import coffee from '@/assets/menu-coffee.jpg';
+import modawar from '@/assets/menu-modawar.jpg';
+import pie from '@/assets/menu-pie.jpg';
+import pizza from '@/assets/menu-pizza.jpg';
+import samosa from '@/assets/menu-samosa.jpg';
+import chapati from '@/assets/menu-chapati.jpg';
+import box from '@/assets/menu-box.jpg';
+import nuts from '@/assets/menu-nuts.jpg';
 
 const photos: Record<string, { url: string }> = { hot: tea, 'hot-2': karak, cold: hibiscus, 'cold-1': matcha, coffee, modawar, pies: pie, pizza, bakery: samosa, chapati, box, nuts };
 export function MenuCard({ item, lang }: { item: MenuItem; lang: MenuLanguage }) {
